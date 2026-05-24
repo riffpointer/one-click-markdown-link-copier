@@ -1,0 +1,9 @@
+# OS Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Extension Packages
+*.crx
+*.pem
+*.zip

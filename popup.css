@@ -1,0 +1,400 @@
+/* 2012 Retro Chrome Extension Stylesheet */
+
+:root {
+  --bg-color: #f4f4f4;
+  --panel-bg: #ffffff;
+  --border-color: #bbbbbb;
+  --text-color: #333333;
+  --text-muted: #666666;
+  --highlight-blue: #3366cc;
+  --button-grad-start: #f9f9f9;
+  --button-grad-end: #e3e3e3;
+  --button-hover-start: #ffffff;
+  --button-hover-end: #ebebeb;
+  --button-active-start: #e3e3e3;
+  --button-active-end: #f9f9f9;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  width: 320px;
+  min-height: 280px;
+  padding: 8px;
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Header style (Classic 2012 layout) */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid #888888;
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+}
+
+.logo-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo-icon {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+
+.app-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: #111111;
+  text-shadow: 1px 1px 0px #ffffff;
+}
+
+/* Folder/Index style Tabs from 2012 */
+.format-tabs {
+  display: flex;
+  gap: 1px;
+  background-color: transparent;
+  padding: 0;
+  border-bottom: 1px solid var(--border-color);
+  position: relative;
+  z-index: 2;
+}
+
+.tab-btn {
+  background: #e6e6e6;
+  border: 1px solid var(--border-color);
+  border-bottom: none;
+  color: var(--text-muted);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: normal;
+  padding: 4px 10px;
+  cursor: pointer;
+  border-top-left-radius: 2px;
+  border-top-right-radius: 2px;
+  margin-right: 1px;
+  position: relative;
+  top: 1px;
+  transition: none;
+}
+
+.tab-btn:hover {
+  background: #f0f0f0;
+  color: #000;
+}
+
+.tab-btn.active {
+  background: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--panel-bg);
+  color: #000000;
+  font-weight: bold;
+  top: 1px;
+  z-index: 3;
+}
+
+/* Classic Metadata Area */
+.info-card {
+  background: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9); /* 90% opaque short shadow */
+  margin-top: -1px; /* Align with tab bottom border */
+  z-index: 1;
+}
+
+.info-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+
+.info-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.info-value {
+  font-size: 11px;
+  color: #000000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+.info-value.url {
+  color: var(--highlight-blue);
+  text-decoration: underline;
+}
+
+/* Classic Monospace Preview Box */
+.preview-container {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.preview-title {
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--text-muted);
+}
+
+.preview-box {
+  background: #ffffff;
+  border: 1px solid #7f9db9; /* Standard classic Windows/Chrome input border color */
+  padding: 6px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 11px;
+  color: #000000;
+  word-break: break-all;
+  min-height: 48px;
+  max-height: 60px;
+  overflow-y: scroll;
+  line-height: 1.3;
+}
+
+/* 2012 Shiny Gradient Action Button with 90% short shadow */
+.action-wrapper {
+  margin-top: 2px;
+}
+
+.btn-primary {
+  width: 100%;
+  background: linear-gradient(to bottom, var(--button-grad-start) 0%, var(--button-grad-end) 100%);
+  color: #333333;
+  border: 1px solid #999999;
+  border-bottom-color: #777777;
+  border-radius: 2px;
+  padding: 6px 12px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9); /* 90% opaque short shadow */
+  text-shadow: 0 1px 0px #ffffff;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(to bottom, var(--button-hover-start) 0%, var(--button-hover-end) 100%);
+  border-color: #888888;
+  color: #000000;
+}
+
+.btn-primary:active {
+  background: linear-gradient(to bottom, var(--button-active-start) 0%, var(--button-active-end) 100%);
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.3), 1px 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+/* Remove shiny styling for success class, make it yellow/orange alert colored */
+.btn-primary.success {
+  background: linear-gradient(to bottom, #fff1a8 0%, #ffd060 100%);
+  border-color: #e0a515;
+  color: #5c3c00;
+}
+
+/* Classic Icon Style */
+.toast-icon {
+  width: 13px;
+  height: 13px;
+  stroke: #444;
+  vertical-align: middle;
+}
+
+/* Gmail-style Yellow Info Bar from 2012 */
+.toast-notification {
+  display: none; /* Controlled via JS */
+  background-color: #fff1a8;
+  border: 1px solid #ebcb24;
+  color: #333333;
+  padding: 4px;
+  font-size: 11px;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+
+.toast-notification.show {
+  display: block;
+}
+
+/* Simple Footer */
+.footer {
+  text-align: center;
+  font-size: 10px;
+  color: var(--text-muted);
+  border-top: 1px dotted #cccccc;
+  padding-top: 4px;
+  margin-top: 2px;
+}
+
+/* Info Button in Header */
+.info-btn {
+  background: linear-gradient(to bottom, var(--button-grad-start) 0%, var(--button-grad-end) 100%);
+  border: 1px solid #999999;
+  border-bottom-color: #777777;
+  border-radius: 2px;
+  color: #333333;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 2px 6px;
+  cursor: pointer;
+  box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 1px 0px #ffffff;
+}
+
+.info-btn:hover {
+  background: linear-gradient(to bottom, var(--button-hover-start) 0%, var(--button-hover-end) 100%);
+  border-color: #888888;
+  color: #000000;
+}
+
+.info-btn:active {
+  background: linear-gradient(to bottom, var(--button-active-start) 0%, var(--button-active-end) 100%);
+  box-shadow: inset 1px 1px 1px rgba(0, 0, 0, 0.3), 1px 1px 1px rgba(0, 0, 0, 0.9);
+}
+
+/* Credits Modal Dialog Box Overlay (2012 Windows Style) */
+.credits-dialog-overlay {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+}
+
+.credits-dialog-overlay.show {
+  display: flex;
+}
+
+.credits-dialog {
+  background: #ffffff;
+  border: 1px solid #555555;
+  width: 270px;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9); /* 90% opaque shadow */
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.dialog-header {
+  background-color: #e8e8e8;
+  border-bottom: 1px solid #cccccc;
+  padding: 5px 8px;
+  font-weight: bold;
+  font-size: 11px;
+  color: #333333;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dialog-close-x {
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #777777;
+  line-height: 1;
+}
+
+.dialog-close-x:hover {
+  color: #000000;
+}
+
+.dialog-body {
+  padding: 12px;
+  font-size: 11px;
+  color: #333333;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.dialog-body strong {
+  color: #000000;
+}
+
+.classic-link {
+  color: var(--highlight-blue);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.classic-link:hover {
+  color: #0000ff;
+}
+
+.dialog-footer {
+  background-color: #f0f0f0;
+  border-top: 1px solid #dddddd;
+  padding: 6px 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-secondary {
+  background: linear-gradient(to bottom, var(--button-grad-start) 0%, var(--button-grad-end) 100%);
+  color: #333333;
+  border: 1px solid #999999;
+  border-bottom-color: #777777;
+  border-radius: 2px;
+  padding: 3px 14px;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 1px 0px #ffffff;
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(to bottom, var(--button-hover-start) 0%, var(--button-hover-end) 100%);
+  border-color: #888888;
+  color: #000000;
+}
+
+.btn-secondary:active {
+  background: linear-gradient(to bottom, var(--button-active-start) 0%, var(--button-active-end) 100%);
+  box-shadow: inset 1px 1px 1px rgba(0, 0, 0, 0.2), 1px 1px 1px rgba(0, 0, 0, 0.9);
+}

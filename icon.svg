@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <!-- 2012 style glossy linear gradients -->
+    <linearGradient id="glossGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8f9fa" />
+      <stop offset="50%" stop-color="#e9ecef" />
+      <stop offset="50.1%" stop-color="#dee2e6" />
+      <stop offset="100%" stop-color="#ced4da" />
+    </linearGradient>
+    
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4d90fe" />
+      <stop offset="100%" stop-color="#357ae8" />
+    </linearGradient>
+
+    <!-- Outer drop shadow (subtle, 2012-style) -->
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="1" dy="1" stdDeviation="1.5" flood-opacity="0.9" />
+    </filter>
+  </defs>
+
+  <!-- Square frame with 2012 typical 2px border radius -->
+  <rect x="6" y="6" width="116" height="116" rx="6" fill="url(#glossGrad)" stroke="#adb5bd" stroke-width="3" filter="url(#shadow)" />
+  
+  <!-- Sleek Blue Accent line on the left side of the icon (typical of Chrome system style) -->
+  <rect x="6" y="6" width="10" height="116" rx="2" fill="url(#blueGrad)" opacity="0.9" />
+
+  <!-- Bold, classic monospace letter representation 'M↓' and link loops -->
+  <g transform="translate(18, 18)" stroke="#495057" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter" fill="none">
+    <!-- Classic Link Interlocking Loops -->
+    <!-- Loop 1 -->
+    <path d="M 28 50 C 12 50, 12 28, 28 28 L 44 28 C 60 28, 60 50, 44 50 Z" stroke="#357ae8" stroke-width="8" />
+    <!-- Loop 2 -->
+    <path d="M 48 64 C 32 64, 32 42, 48 42 L 64 42 C 80 42, 80 64, 64 64 Z" stroke="#495057" stroke-width="8" />
+  </g>
+
+  <!-- Title letters: "OCMLC" in simple monospace / Arial style at the bottom -->
+  <text x="64" y="108" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="900" fill="#212529" text-anchor="middle" letter-spacing="1">OCMLC</text>
+</svg>

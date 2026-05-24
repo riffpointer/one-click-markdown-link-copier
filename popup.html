@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OCMLC</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Gmail-style yellow notification bar at top -->
+  <div class="toast-notification" id="toast" role="status" aria-live="polite">
+    <span id="toast-text">Markdown Copied!</span>
+  </div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-group">
+        <img src="icon.svg" alt="Logo" class="logo-icon">
+        <span class="app-title">OCMLC</span>
+      </div>
+      <button class="info-btn" id="info-btn" title="About OCMLC">About</button>
+    </header>
+
+    <!-- Format Tabs (Classic Folder style) -->
+    <nav class="format-tabs" aria-label="Format Selector">
+      <button class="tab-btn active" id="tab-markdown" data-format="markdown">Markdown</button>
+      <button class="tab-btn" id="tab-html" data-format="html">HTML Link</button>
+      <button class="tab-btn" id="tab-plain" data-format="plain">Plain URL</button>
+    </nav>
+
+    <!-- Metadata Details -->
+    <section class="info-card" aria-labelledby="active-tab-label">
+      <div class="info-row">
+        <span class="info-label" id="active-tab-label">Active Tab Title:</span>
+        <span class="info-value" id="tab-title-display">Loading page title...</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Page URL:</span>
+        <span class="info-value url" id="tab-url-display">Loading url...</span>
+      </div>
+    </section>
+
+    <!-- Generated Link Preview -->
+    <section class="preview-container" aria-labelledby="preview-label">
+      <span class="preview-title" id="preview-label">Generated Link Preview:</span>
+      <div class="preview-box" id="preview-box" role="textbox" aria-readonly="true">
+        ...
+      </div>
+    </section>
+
+    <!-- Shiny 2012 Action Button -->
+    <div class="action-wrapper">
+      <button class="btn-primary" id="copy-button" aria-describedby="preview-box">
+        <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span id="button-text">Copy Link</span>
+      </button>
+    </div>
+
+    <!-- Small Footer -->
+    <footer class="footer">
+      <span>Copy active page references.</span>
+    </footer>
+  </div>
+
+  <!-- Credits Dialog Box Overlay -->
+  <div class="credits-dialog-overlay" id="credits-dialog">
+    <div class="credits-dialog">
+      <div class="dialog-header">
+        <span>About OCMLC</span>
+        <button class="dialog-close-x" id="dialog-close-x">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <p>Created by: <strong>RiffPointer</strong></p>
+        <p style="margin-top: 8px; margin-bottom: 2px;">Project Repository:</p>
+        <p><a href="https://github.com/riffpointer/one-click-markdown-link-copier" id="github-link" class="classic-link">github.com/riffpointer/one-click-markdown-link-copier</a></p>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn-secondary" id="dialog-close-btn">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

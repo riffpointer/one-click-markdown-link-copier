@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "OCMLC - One-Click Markdown Link Copier",
+  "version": "1.0.0",
+  "description": "Instantly copies the active tab's title and URL as a formatted Markdown link. Includes tab and context menu support.",
+  "permissions": [
+    "activeTab",
+    "clipboardWrite",
+    "contextMenus",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.svg"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icon.svg",
+    "32": "icon.svg",
+    "48": "icon.svg",
+    "128": "icon.svg"
+  }
+}
